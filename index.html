@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sofi Portfolio | UI/UX Designer & Developer</title>
+    <meta name="description" content="Personal portfolio of Sofi, a UI/UX Designer and Developer specializing in innovative and aesthetic digital experiences." />
+    
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sofi Portfolio | UI/UX Designer & Developer" />
+    <meta property="og:description" content="Personal portfolio of Sofi, a UI/UX Designer and Developer specializing in innovative and aesthetic digital experiences." />
+    <meta property="og:image" content="/port-portada_r.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Sofi Portfolio | UI/UX Designer & Developer" />
+    <meta property="twitter:description" content="Personal portfolio of Sofi, a UI/UX Designer and Developer specializing in innovative and aesthetic digital experiences." />
+    <meta property="twitter:image" content="/port-portada_r.png" />
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: 'rgb(var(--primary-rgb) / <alpha-value>)',
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-rgb: 20 20 20; /* #141414 - Default a Riso Multicolor */
+        --primary-hex: #141414;
+        --riso-red: #e62b1e;
+        --riso-green: #009a44;
+        --riso-yellow: #ffeb00;
+        --riso-blue: #1cc3f4;
+        --chip-text-yellow: #141414;
+        --hero-shadow: #009a44;
+      }
+      
+      body {
+        background-color: #f4efe7;
+        color: var(--primary-hex);
+        font-family: 'DM Sans', sans-serif;
+        overflow-x: hidden;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Boldonse', 'DM Sans', sans-serif;
+      }
+      
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f4efe7; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-hex); 
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-hex); 
+      }
+      
+      /* Utilities */
+      .blend-multiply {
+        mix-blend-mode: multiply;
+      }
+      .blend-screen {
+        mix-blend-mode: screen;
+      }
+      
+      /* Text Stroke for decorative elements */
+      .text-stroke {
+        -webkit-text-stroke: 1px var(--primary-hex);
+        color: transparent;
+      }
+
+      /* Halftone Pattern */
+      .halftone-bg {
+        background-image: radial-gradient(var(--primary-hex) 20%, transparent 20%);
+        background-size: 8px 8px;
+        background-position: 0 0, 4px 4px;
+      }
+
+      /* Printed Text Filter (Noise inside, sharp edges) */
+      .ink-text {
+        background-color: var(--primary-hex) !important;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E") !important;
+        background-blend-mode: multiply !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        color: transparent !important;
+        mix-blend-mode: multiply;
+      }
+      
+      /* Riso Background Overlays */
+      .riso-bg-red { background-color: var(--riso-red); }
+      .riso-bg-blue { background-color: var(--riso-blue); }
+      .riso-bg-yellow { background-color: var(--riso-yellow); }
+      .riso-bg-green { background-color: var(--riso-green); }
+      
+      .riso-shadow-red { box-shadow: 4px 4px 0 var(--riso-red); }
+      .riso-shadow-blue { box-shadow: 4px 4px 0 var(--riso-blue); }
+      .riso-shadow-yellow { box-shadow: 4px 4px 0 var(--riso-yellow); }
+      .riso-shadow-green { box-shadow: 4px 4px 0 var(--riso-green); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
