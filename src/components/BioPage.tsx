@@ -1,7 +1,28 @@
 import React from 'react';
-import { Cpu, Palette } from 'lucide-react';
+import { Code2, Palette, Workflow } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Circle, GridPattern, Rectangle, Triangle, CustomShape } from './ui/Shapes';
+
+const skillGroups = [
+  {
+    title: 'Visual_Design',
+    description: 'Identidad, comunicación visual y dirección de arte.',
+    icon: Palette,
+    skills: ['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'InDesign'],
+  },
+  {
+    title: 'UX_UI_&_Design_Systems',
+    description: 'Diseño de producto, sistemas UI y experiencias digitales.',
+    icon: Workflow,
+    skills: ['Diseño UX/UI', 'Diseño de producto', 'Design systems', 'Design tokens', 'Prototipado', 'Apps y plataformas'],
+  },
+  {
+    title: 'Frontend_&_AI',
+    description: 'Desarrollo de interfaces y prototipado con asistentes de IA.',
+    icon: Code2,
+    skills: ['React', 'HTML / CSS', 'Tailwind CSS', 'Git / GitHub', 'Figma Make', 'Antigravity', 'VS Code', 'OpenCode'],
+  },
+];
 
 const BioPage: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -118,98 +139,73 @@ const BioPage: React.FC = () => {
              </motion.div>
          </div>
          <div className="max-w-[95%] mx-auto relative z-10">
-            <div className="mb-20 overflow-visible">
-            
+            <div className="mb-12 flex flex-col gap-5 border-b border-primary/20 pb-8 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">Capacidades / herramientas</p>
+                    <h3 className="text-3xl font-black uppercase tracking-tight text-primary md:text-5xl">Skills & conocimientos</h3>
+                </div>
+                <p className="max-w-xl text-base leading-relaxed text-primary/65 md:text-lg">
+                    Diseño productos digitales combinando dirección visual, sistemas UI y desarrollo frontend asistido por IA.
+                </p>
+            </div>
+
+            <div className="mb-16 overflow-visible">
                 <motion.div 
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1, delay: 0.3 }}
-                  className="h-[1px] w-full bg-primary/20 mt-[-20px] sm:mt-[-30px] md:mt-[-40px] relative z-10 origin-left"
+                  className="relative z-10 mt-[-20px] h-[1px] w-full origin-left bg-primary/20 sm:mt-[-30px] md:mt-[-40px]"
                 ></motion.div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 mt-16">
-                
-                {/* Design Stack - Notebook Sheet */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="relative flex flex-col group p-8 md:p-10 border-2 border-primary transition-colors duration-500 bg-transparent rounded-sm"
-                >
-                    {/* Top spiral notebook holes */}
-                    <div className="absolute top-0 left-6 right-6 flex justify-between z-20 -translate-y-1/2">
-                        {[...Array(6)].map((_, i) => (
-                            <div key={i} className="w-4 h-4 rounded-full border-2 border-primary bg-[#f4efe7]"></div>
-                        ))}
-                    </div>
+            <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {skillGroups.map((group, groupIndex) => {
+                    const Icon = group.icon;
 
-                    <div className="absolute top-2 right-0 p-4 font-mono text-[10px] tracking-widest text-primary font-bold group-hover:opacity-100 opacity-60">
-                        VOL.01
-                    </div>
+                    return (
+                        <motion.div
+                          key={group.title}
+                          initial={{ opacity: 0, y: 30 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: groupIndex * 0.1 }}
+                          className="group relative flex flex-col rounded-sm border-2 border-primary bg-transparent p-8 transition-colors duration-500 md:p-10"
+                        >
+                            <div className="absolute left-6 right-6 top-0 z-20 flex -translate-y-1/2 justify-between">
+                                {[...Array(6)].map((_, i) => (
+                                    <div key={i} className="h-4 w-4 rounded-full border-2 border-primary bg-[#f4efe7]"></div>
+                                ))}
+                            </div>
 
-                    <div className="flex items-center gap-4 mb-10 mt-2 pb-6 border-b border-primary/20">
-                        <Palette className="w-6 h-6 text-primary" />
-                        <h4 className="text-2xl font-black tracking-tight uppercase text-primary">Design_Stack</h4>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-2 md:gap-3">
-                        {["Figma", "Photoshop", "Illustrator", "After Effects", "InDesign", "Adobe XD", "Media Generative AI"].map((tool, idx) => (
-                            <motion.span 
-                              key={tool}
-                              initial={{ opacity: 0, scale: 0.95 }}
-                              whileInView={{ opacity: 1, scale: 1 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: idx * 0.05 }}
-                              className="px-4 py-2 flex-grow sm:flex-grow-0 text-center text-[11px] md:text-xs font-bold uppercase tracking-widest text-primary bg-[#f4efe7] border border-primary/20 hover:border-primary hover:bg-primary hover:text-[#f4efe7] transition-all cursor-crosshair rounded-sm"
-                            >
-                                {tool}
-                            </motion.span>
-                        ))}
-                    </div>
-                </motion.div>
+                            <div className="absolute right-0 top-2 p-4 font-mono text-[10px] font-bold tracking-widest text-primary opacity-60 group-hover:opacity-100">
+                                VOL.0{groupIndex + 1}
+                            </div>
 
-                {/* Tech Kernel - Notebook Sheet */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 }}
-                  className="relative flex flex-col group p-8 md:p-10 border-2 border-primary transition-colors duration-500 bg-transparent rounded-sm"
-                >
-                    {/* Top spiral notebook holes */}
-                    <div className="absolute top-0 left-6 right-6 flex justify-between z-20 -translate-y-1/2">
-                        {[...Array(6)].map((_, i) => (
-                            <div key={i} className="w-4 h-4 rounded-full border-2 border-primary bg-[#f4efe7]"></div>
-                        ))}
-                    </div>
+                            <div className="mb-5 mt-2 flex items-center gap-4 border-b border-primary/20 pb-5">
+                                <Icon className="h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+                                <h4 className="text-xl font-black uppercase tracking-tight text-primary">{group.title}</h4>
+                            </div>
+                            <p className="mb-6 max-w-lg text-sm leading-relaxed text-primary/65">{group.description}</p>
 
-                    <div className="absolute top-2 right-0 p-4 font-mono text-[10px] tracking-widest text-primary font-bold group-hover:opacity-100 opacity-60">
-                        VOL.02
-                    </div>
+                            <div className="flex flex-wrap gap-2">
+                                {group.skills.map((skill, skillIndex) => (
+                                    <motion.span
+                                      key={skill}
+                                      initial={{ opacity: 0, scale: 0.95 }}
+                                      whileInView={{ opacity: 1, scale: 1 }}
+                                      viewport={{ once: true }}
+                                      transition={{ delay: skillIndex * 0.04 }}
+                                      className="flex-grow rounded-sm border border-primary/20 bg-[#f4efe7] px-3 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:border-primary hover:bg-primary hover:text-[#f4efe7] sm:flex-grow-0 md:text-xs"
+                                    >
+                                        {skill}
+                                    </motion.span>
+                                ))}
+                            </div>
 
-                    <div className="flex items-center gap-4 mb-10 mt-2 pb-6 border-b border-primary/20">
-                        <Cpu className="w-6 h-6 text-primary" />
-                        <h4 className="text-2xl font-black tracking-tight uppercase text-primary">Tech_Kernel</h4>
-                    </div>
-                    
-                    <div className="flex flex-wrap gap-2 md:gap-3">
-                        {["HTML", "CSS", "React", "Tailwind CSS", "Figma Make", "Antigravity", "Google AI Studio", "AI Develop Tools", "VSCode", "Android Studio", "Git / GitHub"].map((tech, idx) => (
-                            <motion.span 
-                              key={tech} 
-                              initial={{ opacity: 0, scale: 0.95 }}
-                              whileInView={{ opacity: 1, scale: 1 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: idx * 0.05 }}
-                              className="px-4 py-2 flex-grow sm:flex-grow-0 text-center text-[11px] md:text-xs font-bold uppercase tracking-widest text-primary bg-[#f4efe7] border border-primary/20 hover:border-primary hover:bg-primary hover:text-[#f4efe7] transition-all cursor-crosshair rounded-sm"
-                            >
-                                {tech}
-                            </motion.span>
-                        ))}
-                    </div>
-                </motion.div>
-
+                        </motion.div>
+                    );
+                })}
             </div>
          </div>
       </section>
