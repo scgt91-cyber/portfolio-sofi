@@ -1,26 +1,34 @@
 import React from 'react';
 import { Code2, Palette, Workflow } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Circle, GridPattern, Rectangle, Triangle, CustomShape } from './ui/Shapes';
 
-const skillGroups = [
+interface SkillGroup {
+  title: 'Visual_Design' | 'UX_UI_&_Design_Systems' | 'Frontend_&_AI';
+  description: string;
+  icon: LucideIcon;
+  skills: string[];
+}
+
+const skillGroups: SkillGroup[] = [
   {
     title: 'Visual_Design',
-    description: 'Identidad, comunicación visual y dirección de arte.',
+    description: 'Creo identidades de marca y piezas gráficas, desde la dirección visual hasta su producción final.',
     icon: Palette,
-    skills: ['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'InDesign'],
+    skills: ['Identidad y branding', 'Dirección de arte', 'Packaging y artes finales', 'Figma', 'Photoshop', 'Illustrator', 'After Effects', 'InDesign'],
   },
   {
     title: 'UX_UI_&_Design_Systems',
-    description: 'Diseño de producto, sistemas UI y experiencias digitales.',
+    description: 'Diseño productos digitales y sistemas UI reutilizables, definiendo componentes, tokens y documentación.',
     icon: Workflow,
-    skills: ['Diseño UX/UI', 'Diseño de producto', 'Design systems', 'Design tokens', 'Prototipado', 'Apps y plataformas'],
+    skills: ['Design systems', 'Design tokens', 'Componentes UI', 'Documentación UI', 'Diseño UX/UI', 'Apps y plataformas', 'UX para IA', 'Prototipado Figma Make'],
   },
   {
     title: 'Frontend_&_AI',
-    description: 'Desarrollo de interfaces y prototipado con asistentes de IA.',
+    description: 'Construyo interfaces web y prototipos con frontend moderno y asistentes de IA.',
     icon: Code2,
-    skills: ['React', 'HTML / CSS', 'Tailwind CSS', 'Git / GitHub', 'Figma Make', 'Antigravity', 'VS Code', 'OpenCode'],
+    skills: ['Flujos multiagente', 'React / TypeScript', 'HTML / CSS / JavaScript', 'Tailwind CSS', 'Git / GitHub / Vercel', 'Antigravity / VS Code / OpenCode', 'Ollama', 'WordPress'],
   },
 ];
 
@@ -145,7 +153,7 @@ const BioPage: React.FC = () => {
                     <h3 className="text-3xl font-black uppercase tracking-tight text-primary md:text-5xl">Skills & conocimientos</h3>
                 </div>
                 <p className="max-w-xl text-base leading-relaxed text-primary/65 md:text-lg">
-                    Diseño productos digitales combinando dirección visual, sistemas UI y desarrollo frontend asistido por IA.
+                    Conecto dirección visual, sistemas UI y código para diseñar productos digitales con IA.
                 </p>
             </div>
 
