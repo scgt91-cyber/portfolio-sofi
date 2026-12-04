@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Magnetic from './ui/Magnetic';
 
-type ViewState = 'home' | 'bio';
+type ViewState = 'home' | 'bio' | 'project' | 'ai-pipeline';
 
 interface NavbarProps {
   onNavigate: (view: ViewState, hash?: string) => void;

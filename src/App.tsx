@@ -5,10 +5,12 @@ import About from './components/About';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import BioPage from './components/BioPage';
+import ProjectDetail from './components/ProjectDetail';
+import AIPipelineDetail from './components/AIPipelineDetail';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
 
-type ViewState = 'home' | 'bio';
+type ViewState = 'home' | 'bio' | 'project' | 'ai-pipeline';
 
 import { motion, useScroll, useSpring } from 'motion/react';
 
@@ -65,7 +67,7 @@ const App: React.FC = () => {
               <About />
             </div>
             <div id="projects-teaser" className="w-full min-h-screen">
-              <Projects />
+              <Projects onOpenProject={(view) => handleNavClick(view)} />
             </div>
             <div id="contact-slide" className="w-full min-h-screen">
               <Contact />
@@ -74,6 +76,12 @@ const App: React.FC = () => {
         )}
         
         {currentView === 'bio' && <BioPage />}
+        {currentView === 'project' && (
+          <ProjectDetail onBack={() => handleNavClick('home', 'projects')} />
+        )}
+        {currentView === 'ai-pipeline' && (
+          <AIPipelineDetail onBack={() => handleNavClick('home', 'projects')} />
+        )}
       </main>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CustomShape } from './ui/Shapes';
 
 export interface Project {
@@ -8,42 +8,39 @@ export interface Project {
   title: string;
   category: string;
   description: string;
-  imageUrl: string;
-  color: string;
-  link: string;
+  link?: string;
+  view?: 'project' | 'ai-pipeline';
 }
 
 const projects: Project[] = [
   {
     id: 1,
-    title: "KROP",
-    category: "Desarrollo UX UI",
-    description: "Diseño tecnológico y desarrollo de un ecosistema de aplicaciones.",
-    imageUrl: "https://jazj3aduqlxjqhcl.public.blob.vercel-storage.com/KROP-port.png",
-    color: "text-blue-600",
-    link: "https://www.behance.net/gallery/217380997/UX-UI-Poject-KENSO"
-  },
-  {
-    id: 2,
-    title: "TRANSSITO",
-    category: "Identidad Visual",
-    description: "Identidad visual dinámica y web para una empresa de logística.",
-    imageUrl: "https://jazj3aduqlxjqhcl.public.blob.vercel-storage.com/trans-port.png",
-    color: "text-purple-600",
-    link: "https://www.behance.net/gallery/217371271/UX-UI-Project-Develop-Transsito"
-  },
-  {
-    id: 3,
     title: "DESIGN SYSTEM",
     category: "App Móvil",
     description: "Herramienta de productividad minimalista que integra programación inteligente con IA.",
-    imageUrl: "https://jazj3aduqlxjqhcl.public.blob.vercel-storage.com/designT-port.png",
-    color: "text-green-600",
     link: "https://uxui-ai-helper.vercel.app"
+  },
+  {
+    id: 2,
+    title: "UX QUEST",
+    category: "UX/UI · Design System",
+    description: "Sistema de diseño y app móvil para aprender UX/UI a través de retos diarios.",
+    view: 'project',
+  },
+  {
+    id: 3,
+    title: "AI PRODUCT PIPELINE",
+    category: "IA · UX/UI · Frontend · QA",
+    description: "Sistema multiagente que coordina análisis, diseño, implementación y validación de producto digital.",
+    view: 'ai-pipeline',
   }
 ];
 
-const Projects: React.FC = () => {
+interface ProjectsProps {
+  onOpenProject: (view: NonNullable<Project['view']>) => void;
+}
+
+const Projects: React.FC<ProjectsProps> = ({ onOpenProject }) => {
   const [activeProject, setActiveProject] = useState<Project>(projects[0]);
 
   return (
@@ -65,10 +62,9 @@ const Projects: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Modern Layout */}
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 relative">
+        <div className="relative">
           
-          <div className="absolute right-[-20%] bottom-0 opacity-10 pointer-events-none z-0">
+          <div className="absolute right-[-8%] top-[10%] opacity-[0.08] pointer-events-none z-0">
              <motion.div
                animate={{ rotate: 360 }}
                transition={{ duration: 70, repeat: Infinity, ease: "linear" }}
@@ -77,39 +73,51 @@ const Projects: React.FC = () => {
              </motion.div>
           </div>
 
-          {/* Left Column: Project List */}
-          <div className="w-full lg:w-1/2 flex flex-col z-10">
+          <div className="relative z-10 max-w-5xl">
             {projects.map((project, idx) => (
               <motion.a 
                 key={project.id}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={project.link ?? '#ux-quest'}
+                target={project.link ? "_blank" : undefined}
+                rel={project.link ? "noopener noreferrer" : undefined}
                 onMouseEnter={() => setActiveProject(project)}
+                onFocus={() => setActiveProject(project)}
+                onClick={(event) => {
+                  if (!project.link) {
+                    event.preventDefault();
+                    onOpenProject(project.view ?? 'project');
+                  }
+                }}
+                aria-label={project.link ? undefined : `Ver proyecto ${project.title}`}
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="group border-t-2 border-primary py-8 cursor-pointer transition-all duration-300 block relative"
+                className="group relative block cursor-pointer border-t-2 border-primary py-8 transition-all duration-300"
               >
-                <div className="flex justify-between items-baseline mb-2 text-left relative z-10">
-                    <span className="font-mono text-xs font-bold px-2 py-1 border-2 border-primary bg-[var(--riso-red)] text-[#f4efe7] transform -rotate-2 inline-block shadow-[2px_2px_0_var(--primary-hex)]">0{project.id}</span>
+                <div className="mb-2 flex items-baseline justify-between gap-4 text-left">
+                  <span className="inline-block -rotate-2 border-2 border-primary bg-[var(--riso-red)] px-2 py-1 font-mono text-xs font-bold text-[#f4efe7] shadow-[2px_2px_0_var(--primary-hex)]">
+                    0{project.id}
+                  </span>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary/50">
+                    {project.category}
+                  </span>
                 </div>
-                
-                <h3 className={`text-2xl sm:text-3xl md:text-5xl font-bold text-primary transition-all duration-300 relative z-10 break-words leading-[1.3] py-2 ${activeProject.id === project.id ? 'opacity-100 translate-x-2 md:translate-x-4' : 'opacity-40 group-hover:opacity-100'}`}>
+
+                <h3 className={`break-words py-2 text-3xl font-bold leading-[1.2] text-primary transition-all duration-300 md:text-5xl ${activeProject.id === project.id ? 'translate-x-2 opacity-100 md:translate-x-4' : 'opacity-40 group-hover:opacity-100'}`}>
                   {project.title}
                 </h3>
-                
+
                 <AnimatePresence mode="wait">
                   {activeProject.id === project.id && (
-                    <motion.div 
+                    <motion.div
                       initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
+                      animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-base text-primary/70 leading-relaxed max-w-md mt-2">
+                      <p className="mt-2 max-w-md text-base leading-relaxed text-primary/70">
                         {project.description}
                       </p>
                     </motion.div>
@@ -117,65 +125,24 @@ const Projects: React.FC = () => {
                 </AnimatePresence>
               </motion.a>
             ))}
-            <div className="border-t border-primary/30 mb-8"></div>
-            
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="mt-4 mb-8 lg:mb-0"
-            >
-               <a 
-                  href="https://www.behance.net/scgt_914fb0" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all uppercase tracking-widest text-sm group"
-               >
-                  VER MÁS PROYECTOS <ArrowUpRight size={20} className="group-hover:text-primary/60" />
-               </a>
-            </motion.div>
+            <div className="border-t border-primary/30" />
           </div>
 
-          {/* Right Column: Image Preview */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="hidden lg:block w-1/2"
+            className="relative z-10 mt-8 max-w-5xl"
           >
-             <a 
-                href={activeProject.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block relative w-full h-full min-h-[500px] border-2 border-primary bg-[#f4efe7] overflow-visible group shadow-[8px_8px_0_var(--primary-hex)] transition-all z-10"
-             >
-                 {/* Images */}
-                
-                <img 
-                    key={activeProject.id}
-                    src={activeProject.imageUrl} 
-                    alt={activeProject.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out transform pointer-events-none grayscale group-hover:grayscale-0"
-                />
-                
-                <div className="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors pointer-events-none z-10"></div>
-                
-                <motion.div 
-                   animate={{ 
-                     y: [0, -10, 0],
-                   }}
-                   transition={{ 
-                     duration: 3, 
-                     repeat: Infinity,
-                     ease: "easeInOut" 
-                   }}
-                   className="absolute -bottom-6 -right-6 z-30 pointer-events-none"
-                >
-                    <div className="bg-[var(--riso-yellow)] border-2 border-primary text-[var(--chip-text-yellow)] p-4 rounded-full shadow-[4px_4px_0_var(--primary-hex)] transform rotate-12">
-                        <ArrowUpRight size={24} />
-                    </div>
-                </motion.div>
-             </a>
+            <a
+              href="https://www.behance.net/scgt_914fb0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 border-2 border-primary bg-primary px-5 py-4 font-bold uppercase tracking-[0.12em] text-xs text-[#f4efe7] shadow-[4px_4px_0_var(--primary-hex)] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+            >
+              VER MÁS PROYECTOS EN BEHANCE
+              <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </a>
           </motion.div>
 
         </div>
