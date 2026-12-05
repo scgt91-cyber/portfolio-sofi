@@ -66,7 +66,7 @@ const AIAgentOverview: React.FC = () => (
         <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-blue)]">
           02 / Capacidades y criterio
         </p>
-        <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+        <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-5xl">
           Diseñar lo que la IA no puede garantizar.
         </h2>
       </div>
@@ -90,7 +90,7 @@ const AIAgentOverview: React.FC = () => (
               <span className="font-mono text-[10px] font-bold tracking-wider text-primary/45">{benefit.number} / {benefit.label}</span>
               <Icon size={19} className={benefit.tone} aria-hidden="true" />
             </div>
-            <h3 className="mt-5 text-xl font-bold leading-snug">{benefit.title}</h3>
+            <h3 className="mt-5 text-xl font-bold leading-normal">{benefit.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-primary/65">{benefit.body}</p>
           </article>
         );

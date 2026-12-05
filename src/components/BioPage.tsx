@@ -55,7 +55,7 @@ const BioPage: React.FC = () => {
                   initial={{ opacity: 0, x: -100 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="text-5xl md:text-8xl font-bold tracking-tighter leading-[1.5] md:leading-[1.2] text-primary mix-blend-darken block py-4"
+                  className="text-5xl md:text-8xl font-bold tracking-tighter leading-normal text-primary mix-blend-darken block py-4"
                 >
                     SOBRE <br />
                     MÍ
@@ -125,7 +125,7 @@ const BioPage: React.FC = () => {
                   <span className="font-bold text-sm text-[var(--riso-red)] uppercase tracking-widest">El Proceso</span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-[1.7] sm:leading-[1.6] lg:leading-[1.6] tracking-tight text-primary mb-10 py-2">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-relaxed tracking-tight text-primary mb-10 py-2">
                    Diseño, construyo y doy forma a las ideas. Trabajo donde el <span className="inline-block px-3 py-1 mx-1 font-black tracking-widest text-[#f4efe7] uppercase bg-[var(--riso-blue)] mix-blend-multiply rounded-sm shadow-sm align-middle text-lg lg:text-xl">visual</span> deja de ser solo estética y empieza a funcionar de verdad, uniendo <span className="inline-block px-3 py-1 mx-1 font-black tracking-widest text-[var(--chip-text-yellow)] uppercase bg-[var(--riso-yellow)] mix-blend-multiply rounded-sm shadow-sm align-middle text-lg lg:text-xl">claridad</span>, lo útil y pura <span className="inline-block px-3 py-1 mx-1 font-black tracking-widest text-[#f4efe7] uppercase bg-[var(--riso-red)] mix-blend-multiply rounded-sm shadow-sm align-middle text-lg lg:text-xl">intención</span>.
                 </h2>
                 
@@ -227,7 +227,7 @@ const BioPage: React.FC = () => {
                 
                 {/* Job Items with reveal animation */}
                 {[
-                  { title: "Diseñadora Gráfica y Desarrolladora UI/UX | AI Design Systems", company: "Aplicaciones Tecnológicas SA", period: "2025 — ACTUALIDAD", desc: "Diseño online y offline y artes finales para impresión. Diseño y desarrollo de web, app y plataformas UX UI con sistemas de diseño. Gestión de proyectos. Integración de IA para creatividades, sistemas de diseño y desarrollo. Branding." },
+                  { title: "Diseñadora Gráfica y Desarrolladora UI/UX | AI Design Systems", company: "Aplicaciones Tecnológicas SA", period: "2025 — ACTUALIDAD", desc: "Diseño gráfico online y offline: creatividades, maquetación y artes finales. Diseño y desarrollo UI/UX de web, apps y plataformas con sistemas de diseño: prototipos en Figma, especificaciones listas para desarrollo y frontends preparados para integrar. Integro IA en el flujo creativo y de desarrollo." },
                   { title: "Diseñadora Gráfica Mid y Desarrolladora UI/UX", company: "Icrono Agency", period: "2021 — 2025", desc: "Prototipado web, diseño y desarrollo UX UI (Adobe XD, Figma y Wordpress). Gestión de proyectos. Branding. Diseño online y offline." },
                   { title: "Diseñadora Gráfica Junior & Web", company: "Aplicaciones Tecnológicas SA", period: "2019 — 2021", desc: "Diseños online y offline y artes finales para impresión. Prototipado/diseño de Apps. Desarrollo web (Wordpress). Branding." },
                   { title: "Diseñadora Gráfica Junior", company: "Laboratorios Neum Spain SL", period: "2019", desc: "Diseño de packaging y preparación de artes finales para impresión. Diseño y maquetación de presentaciones y catálogos. Fotografía de producto. Branding de producto." },

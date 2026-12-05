@@ -9,6 +9,21 @@ const projectImages = {
   designSystem: 'https://jazj3aduqlxjqhcl.public.blob.vercel-storage.com/UX%20Quest%20%C2%B7%20Design%20System.jpg',
 };
 
+const uxQuestDecisions = [
+  {
+    title: 'Una línea gráfica propia',
+    description: 'Definí paleta, tipografía, recursos y nombres para dar unidad a las pantallas y al design system.',
+  },
+  {
+    title: 'Figma antes del código',
+    description: 'Guié a la IA desde un prototipo decidido, paso a paso, para que desarrollara sin improvisar la interfaz.',
+  },
+  {
+    title: 'Revisión UX',
+    description: 'La IA ayudó a detectar problemas; yo decidí qué ajustes aplicar a la UI final.',
+  },
+];
+
 interface ProjectDetailProps {
   onBack: () => void;
 }
@@ -36,7 +51,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
             <span className="h-2.5 w-2.5 bg-[var(--riso-red)]" />
             Archivo de proyectos / 02
           </p>
-          <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl md:text-8xl">
+          <h1 className="text-5xl font-bold leading-normal tracking-tight sm:text-7xl md:text-8xl">
             UX QUEST<span className="text-[var(--riso-blue)]">.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/70 md:text-xl">
@@ -85,7 +100,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
           <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
             01 / La idea
           </p>
-          <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+          <h2 className="max-w-md text-3xl font-bold leading-normal tracking-tight md:text-4xl">
             Aprender UX/UI a través de retos diarios.
           </h2>
           <p className="mt-5 leading-relaxed text-primary/70">
@@ -108,7 +123,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
             <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-blue)]">
               02 / Producto y sistema
             </p>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+            <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-5xl">
               Pantallas y sistema en un mismo recorrido.
             </h2>
           </div>
@@ -163,6 +178,41 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
         </div>
       </section>
 
+      <section className="mt-16 border-y-2 border-primary py-8 md:py-10">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
+              03 / Mi rol y decisiones
+            </p>
+            <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-4xl">
+              Diseño de producto de principio a fin.
+            </h2>
+            <p className="mt-4 leading-relaxed text-primary/70">
+              Identidad visual, design system, prototipo en Figma y dirección del desarrollo con IA.
+            </p>
+            <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-primary/50">
+              Figma · Asistente de IA para código
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3">
+            {uxQuestDecisions.map((decision, index) => (
+              <div key={decision.title} className="border border-primary/25 p-4">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--riso-blue)]">
+                  0{index + 1}
+                </p>
+                <h3 className="mt-3 text-lg font-bold leading-normal">{decision.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-primary/70">{decision.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-6 border-t border-primary/20 pt-4 text-sm leading-relaxed text-primary/70">
+          La IA ayudó a desarrollar y revisar; yo definí la dirección visual y la estructura, y decidí los cambios aplicados.
+        </p>
+      </section>
+
       <section className="mt-16 grid gap-6 lg:grid-cols-12">
         <figure className="overflow-hidden border-2 border-primary bg-[#f4efe7] lg:col-span-7">
           <a
@@ -189,7 +239,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
           <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
             04 / Recorrido
           </p>
-          <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+          <h2 className="max-w-md text-3xl font-bold leading-normal tracking-tight md:text-4xl">
             Cada pantalla forma parte del mismo viaje.
           </h2>
           <p className="mt-5 leading-relaxed text-primary/70">
@@ -203,7 +253,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ onBack }) => (
           <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary/50">
             ¿Quieres ver el caso completo?
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+          <h2 className="mt-2 text-2xl font-bold leading-normal tracking-tight md:text-3xl">
             Próximamente en Behance
           </h2>
         </div>

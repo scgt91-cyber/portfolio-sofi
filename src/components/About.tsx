@@ -48,7 +48,7 @@ const About: React.FC = () => {
               <span className="font-bold text-sm text-primary/60 uppercase tracking-widest">Sobre mi</span>
             </div>
 
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[3rem] font-bold leading-[1.55] sm:leading-[1.5] md:leading-[1.35] lg:leading-[1.3] tracking-tight text-primary mb-6 sm:mb-8 relative max-w-5xl mx-auto py-2">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[3rem] font-bold leading-relaxed tracking-tight text-primary mb-6 sm:mb-8 relative max-w-5xl mx-auto py-2">
               Diseñadora gráfica y digital. Diseño experiencias visuales, productos y sistemas conectando <span className="inline-block px-2 sm:px-3 md:px-5 py-1 md:py-2 mx-1 md:mx-2 my-1 font-black tracking-widest text-[#f4efe7] uppercase bg-[var(--riso-green)] mix-blend-multiply transform -rotate-1 rounded-sm shadow-sm">CREATIVIDAD</span>, <span className="inline-block px-2 sm:px-3 md:px-5 py-1 md:py-2 mx-1 md:mx-2 my-1 font-black tracking-widest text-[var(--chip-text-yellow)] uppercase bg-[var(--riso-yellow)] mix-blend-multiply transform rotate-2 rounded-sm shadow-sm">TECNOLOGÍA</span> e <span className="inline-block px-2 sm:px-3 md:px-5 py-1 md:py-2 mx-1 md:mx-2 my-1 font-black tracking-widest text-[#f4efe7] uppercase bg-[var(--riso-red)] mix-blend-multiply transform -rotate-1 rounded-sm shadow-sm">IA</span>.
             </h2>
 

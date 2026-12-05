@@ -11,18 +11,18 @@ export interface Project {
   panelTitle: string;
   panelSummary: string;
   link?: string;
-  view?: 'project' | 'ai-pipeline';
+  view?: 'project' | 'ai-pipeline' | 'lexicon';
 }
 
 const projects: Project[] = [
   {
     id: 1,
-    title: "DESIGN SYSTEM",
-    category: "Frontend · IA",
-    description: "Caso frontend: diseño implementado y funcional que integra IA.",
-    panelTitle: "Interfaz",
-    panelSummary: "Diseño implementado y funcional con IA integrada.",
-    link: "https://uxui-ai-helper.vercel.app"
+    title: "TECH & DESIGN LEXICON",
+    category: "UX/UI · Frontend · Estilos · IA",
+    description: "Diccionario interactivo de UX/UI, frontend y estilos, con una IA integrada para llevar los conceptos a la práctica.",
+    panelTitle: "Tech & Design Lexicon",
+    panelSummary: "Vocabulario técnico y Prompt Lab con IA integrada.",
+    view: 'lexicon',
   },
   {
     id: 2,
@@ -62,7 +62,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenProject }) => {
           viewport={{ once: true }}
           className="flex flex-col md:flex-row justify-between items-end mb-16"
         >
-          <h2 className="ink-wear text-5xl md:text-8xl font-bold text-primary tracking-tighter leading-[1.2] pb-4">
+          <h2 className="ink-wear text-5xl md:text-8xl font-bold text-primary tracking-tighter leading-normal pb-4">
             MI TRABAJO
           </h2>
           <div className="mt-8 md:mt-0 text-right">
@@ -103,7 +103,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenProject }) => {
                     </span>
                   </div>
 
-                  <h3 className={`break-words py-2 text-3xl font-bold leading-[1.2] text-primary transition-all duration-300 md:text-5xl ${activeProject.id === project.id ? 'translate-x-2 opacity-100 md:translate-x-4' : 'opacity-40 group-hover:opacity-100'}`}>
+                  <h3 className={`break-words py-2 text-3xl font-bold leading-normal text-primary transition-all duration-300 md:text-5xl ${activeProject.id === project.id ? 'translate-x-2 opacity-100 md:translate-x-4' : 'opacity-40 group-hover:opacity-100'}`}>
                     {project.title}
                   </h3>
 
@@ -170,7 +170,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenProject }) => {
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
                   Foco / 0{activeProject.id}
                 </p>
-                <h3 className="mt-8 max-w-[12ch] text-3xl font-black leading-[0.9] tracking-tighter text-primary xl:text-5xl">
+                <h3 className="mt-8 max-w-[12ch] text-3xl font-black leading-normal tracking-tighter text-primary xl:text-5xl">
                   {activeProject.panelTitle}
                 </h3>
                 <div className="mt-8 flex items-center gap-3">

@@ -76,7 +76,7 @@ const Hero: React.FC = () => {
           className="flex flex-col relative w-full items-center justify-center p-4 mt-[-10vh] md:mt-0"
         >
           <h1 
-            className="ink-text drop-shadow-[5px_5px_0px_var(--hero-shadow)] text-center font-bold text-[14vw] sm:text-[4rem] md:text-[6rem] lg:text-[7.5rem] leading-[1.5] sm:leading-[1.4] md:leading-[1.2] text-primary relative z-10 transition-all duration-700 hover:-translate-y-2 hover:drop-shadow-[10px_10px_0px_var(--hero-shadow)] py-8"
+            className="ink-text drop-shadow-[5px_5px_0px_var(--hero-shadow)] text-center font-bold text-[14vw] sm:text-[4rem] md:text-[6rem] lg:text-[7.5rem] leading-normal text-primary relative z-10 transition-all duration-700 hover:-translate-y-2 hover:drop-shadow-[10px_10px_0px_var(--hero-shadow)] py-8"
           >
             hi,<br />
             i&#39;m sofi.

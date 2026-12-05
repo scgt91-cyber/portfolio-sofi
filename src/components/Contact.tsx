@@ -21,7 +21,7 @@ const Contact: React.FC = () => {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="text-7xl md:text-9xl lg:text-[11rem] font-bold text-[#f4efe7] leading-[0.8] tracking-tighter drop-shadow-[8px_8px_0_var(--primary-hex)] mix-blend-normal"
+              className="text-7xl md:text-9xl lg:text-[11rem] font-bold text-[#f4efe7] leading-normal tracking-tighter drop-shadow-[8px_8px_0_var(--primary-hex)] mix-blend-normal"
             >
                 SOFI.
             </motion.h2>

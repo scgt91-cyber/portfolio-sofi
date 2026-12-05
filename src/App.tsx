@@ -7,10 +7,11 @@ import Contact from './components/Contact';
 import BioPage from './components/BioPage';
 import ProjectDetail from './components/ProjectDetail';
 import AIPipelineDetail from './components/AIPipelineDetail';
+import TechDesignLexiconDetail from './components/TechDesignLexiconDetail';
 import Navbar from './components/Navbar';
 import CustomCursor from './components/CustomCursor';
 
-type ViewState = 'home' | 'bio' | 'project' | 'ai-pipeline';
+type ViewState = 'home' | 'bio' | 'project' | 'ai-pipeline' | 'lexicon';
 
 import { motion, useScroll, useSpring } from 'motion/react';
 
@@ -81,6 +82,9 @@ const App: React.FC = () => {
         )}
         {currentView === 'ai-pipeline' && (
           <AIPipelineDetail onBack={() => handleNavClick('home', 'projects')} />
+        )}
+        {currentView === 'lexicon' && (
+          <TechDesignLexiconDetail onBack={() => handleNavClick('home', 'projects')} />
         )}
       </main>
     </div>

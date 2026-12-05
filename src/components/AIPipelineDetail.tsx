@@ -61,6 +61,21 @@ const executionSteps = [
   },
 ];
 
+const pipelineDecisions = [
+  {
+    title: 'Fuentes de conocimiento propias',
+    description: 'Aporté skills, tokens y design systems para que el diseño y el frontend partan de mis referencias y del sistema UI.',
+  },
+  {
+    title: 'Criterios definidos por mí',
+    description: 'Escribí las instrucciones de UI y la revisión UX; H-1 y H-2 se corrigieron en la segunda pasada.',
+  },
+  {
+    title: 'Mejora iterativa',
+    description: 'Ajusto el sistema prueba a prueba. El orquestador ya coordina el flujo con solidez y sigo mejorándolo.',
+  },
+];
+
 interface AIPipelineDetailProps {
   onBack: () => void;
 }
@@ -88,7 +103,7 @@ const AIPipelineDetail: React.FC<AIPipelineDetailProps> = ({ onBack }) => (
             <span className="h-2.5 w-2.5 bg-[var(--riso-red)]" />
             Archivo de proyectos / 03
           </p>
-          <h1 className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl md:text-8xl">
+          <h1 className="text-5xl font-bold leading-normal tracking-tight sm:text-7xl md:text-8xl">
             AI PRODUCT<br className="hidden sm:block" /> PIPELINE<span className="text-[var(--riso-blue)]">.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/70 md:text-xl">
@@ -111,6 +126,41 @@ const AIPipelineDetail: React.FC<AIPipelineDetailProps> = ({ onBack }) => (
           </div>
         </dl>
       </motion.header>
+
+      <section className="mt-10 border-y-2 border-primary py-8 md:py-10">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
+              Mi rol y decisiones
+            </p>
+            <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-4xl">
+              Diseño y configuro el sistema multiagente.
+            </h2>
+            <p className="mt-4 leading-relaxed text-primary/70">
+              Defino las fuentes de conocimiento, los criterios y las reglas de cada agente.
+            </p>
+            <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-wider text-primary/50">
+              Ollama · Qwen · Inkling 2
+            </p>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3">
+            {pipelineDecisions.map((decision, index) => (
+              <div key={decision.title} className="border border-primary/25 p-4">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--riso-blue)]">
+                  0{index + 1}
+                </p>
+                <h3 className="mt-3 text-lg font-bold leading-normal">{decision.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-primary/70">{decision.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-6 border-t border-primary/20 pt-4 text-sm leading-relaxed text-primary/70">
+          Los agentes analizan, diseñan, implementan y prueban. Yo defino fuentes y criterios, guío el frontend según mi criterio y reviso los resultados; la decisión final sigue siendo humana.
+        </p>
+      </section>
 
       <section className="py-10 md:py-14">
         <p className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary/50">
@@ -139,7 +189,7 @@ const AIPipelineDetail: React.FC<AIPipelineDetailProps> = ({ onBack }) => (
             <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-blue)]">
               01 / Sistema multiagente
             </p>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+            <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-5xl">
               Modelos y criterios propios. Un sistema compartido.
             </h2>
           </div>
@@ -209,7 +259,7 @@ const AIPipelineDetail: React.FC<AIPipelineDetailProps> = ({ onBack }) => (
             <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--riso-red)]">
               03 / Una ejecución
             </p>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+            <h2 className="text-3xl font-bold leading-normal tracking-tight md:text-5xl">
               Artefactos y revisiones, paso a paso.
             </h2>
           </div>
